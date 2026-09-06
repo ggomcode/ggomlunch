@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline';">
+  <title>꼼런치 - 질서지도교사 배정 프로그램</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 앱 콘텐츠가 여기에 렌더링됩니다 -->
+    <div id="loading-screen" class="loading-screen">
+      <div class="loading-content">
+        <div class="loading-logo">
+          <span class="logo-icon">🍱</span>
+          <h1 class="logo-text">꼼런치</h1>
+        </div>
+        <p class="loading-desc">질서지도교사 배정 프로그램</p>
+        <div class="loading-spinner">
+          <div class="spinner"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <div id="modal-overlay" class="modal-overlay hidden"></div>
+
+  <script src="utils/auth.js"></script>
+  <script src="utils/date-utils.js"></script>
+  <script src="utils/xlsx-parser.js"></script>
+  <script src="utils/assignment-engine.js"></script>
+  <script src="utils/manual-assignment-validator.js"></script>
+  <script src="components/toast.js"></script>
+  <script src="components/modal.js"></script>
+  <script src="components/header.js"></script>
+  <script src="components/calendar-grid.js"></script>
+  <script src="components/print-view.js"></script>
+  <script src="pages/login.js"></script>
+  <script src="pages/dashboard.js"></script>
+  <script src="pages/calendar.js"></script>
+  <script src="pages/teachers.js"></script>
+  <script src="pages/assignments.js"></script>
+  <script src="pages/settings.js"></script>
+  <script src="pages/help.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

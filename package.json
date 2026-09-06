@@ -1,0 +1,58 @@
+{
+  "name": "ggomlunch",
+  "version": "1.0.0",
+  "description": "꼼런치 - 학교 급식시간 질서지도교사 배정 프로그램",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder --win && node scripts/organize-portable.js",
+    "build:dir": "electron-builder --win --dir",
+    "portable": "node scripts/organize-portable.js"
+  },
+  "author": "ggomcode",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  },
+  "build": {
+    "appId": "com.ggomcode.ggomlunch",
+    "productName": "꼼런치",
+    "copyright": "Copyright © 2026 ggomcode",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "installerLanguages": ["ko-KR"],
+      "language": "1042"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "data/",
+        "to": "data/",
+        "filter": ["**/*"]
+      }
+    ],
+    "directories": {
+      "output": "dist"
+    }
+  }
+}
