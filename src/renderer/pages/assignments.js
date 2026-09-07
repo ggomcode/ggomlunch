@@ -522,7 +522,7 @@ const AssignmentsPage = (() => {
                   <th>희망요일</th>
                   <th style="text-align: center; width: 110px;">1학기 지도</th>
                   <th style="text-align: center; width: 110px;">2학기 지도</th>
-                  <th style="text-align: center; width: 120px; background: rgba(59, 130, 246, 0.08);">연간 총 지도</th>
+                  <th style="text-align: center; width: 120px; background-color: var(--bg-tertiary); background-image: linear-gradient(rgba(59, 130, 246, 0.15), rgba(59, 130, 246, 0.15));">연간 총 지도</th>
                   <th style="width: 90px; text-align: center;">상태</th>
                 </tr>
               </thead>

@@ -201,9 +201,16 @@ function registerIpcHandlers() {
     return dataManager.getBasePath();
   });
 
+  ipcMain.handle('open-data-dir', async () => {
+    const { shell } = require('electron');
+    return shell.openPath(dataManager.getBasePath());
+  });
+
   ipcMain.handle('get-version', async () => {
     return app.getVersion();
   });
+
+  return dataManager;
 }
 
 module.exports = { registerIpcHandlers };

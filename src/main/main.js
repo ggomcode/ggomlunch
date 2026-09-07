@@ -1,9 +1,17 @@
-const { app, BrowserWindow, ipcMain, dialog, Menu } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, Menu, shell } = require('electron');
 const path = require('path');
 const { registerIpcHandlers } = require('./ipc-handlers');
 
 // Chromium 내부 프로토콜/DevTools 콘솔 노이즈 로그 억제
 app.commandLine.appendSwitch('log-level', '3');
+
+// 포터블 무설치 실행 시 Windows AppData(Roaming)에 브라우저 엔진 캐시가 남지 않도록 임시 폴더(%TEMP%)로 재지정
+try {
+  const tempUserData = path.join(app.getPath('temp'), 'ggomlunch-session');
+  app.setPath('userData', tempUserData);
+} catch (e) {
+  console.error('Failed to redirect userData path:', e);
+}
 
 let mainWindow;
 
@@ -44,7 +52,7 @@ function createWindow() {
   });
 }
 
-function createMenu() {
+function createMenu(dataManager) {
   const template = [
     {
       label: '파일',
@@ -53,6 +61,14 @@ function createMenu() {
           label: '데이터 백업',
           click: () => {
             mainWindow.webContents.send('menu-action', 'backup');
+          }
+        },
+        {
+          label: '데이터 폴더 열기',
+          click: () => {
+            if (dataManager) {
+              shell.openPath(dataManager.getBasePath());
+            }
           }
         },
         { type: 'separator' },
@@ -97,8 +113,8 @@ function createMenu() {
 }
 
 app.whenReady().then(() => {
-  createMenu();
-  registerIpcHandlers();
+  const dataManager = registerIpcHandlers();
+  createMenu(dataManager);
   createWindow();
 });
 

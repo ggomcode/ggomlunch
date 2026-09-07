@@ -76,9 +76,76 @@ function decryptTeachers(teachers) {
 // ─── DataManager 클래스 ──────────────────────────────
 class DataManager {
   constructor() {
-    this.baseDir = path.join(app.getPath('userData'), 'ggomlunch-data');
+    this.baseDir = this._resolveStorageDir();
     this._ensureDir(this.baseDir);
+    this._migrateFromAppDataIfNeeded();
     this._initDefaultAccounts();
+  }
+
+  _resolveStorageDir() {
+    // 1. GGOMLUNCH_PORTABLE_DIR 환경변수 (런처에서 지정한 루트 폴더)
+    if (process.env.GGOMLUNCH_PORTABLE_DIR) {
+      return path.join(process.env.GGOMLUNCH_PORTABLE_DIR, 'data');
+    }
+
+    // 2. electron-builder 포터블 환경변수 (PORTABLE_EXECUTABLE_DIR)
+    if (process.env.PORTABLE_EXECUTABLE_DIR) {
+      return path.join(process.env.PORTABLE_EXECUTABLE_DIR, 'data');
+    }
+
+    // 3. 패키징된 실행 환경 (win-unpacked 등 무설치/포터블 실행)
+    if (app.isPackaged) {
+      const exeDir = path.dirname(app.getPath('exe'));
+
+      // 'app', 'core', 'tools' 하위 폴더에 바이너리가 있는 경우 상위 루트 폴더 기준 data 폴더
+      const parentName = path.basename(exeDir).toLowerCase();
+      if (['app', 'core', 'tools'].includes(parentName)) {
+        return path.join(path.dirname(exeDir), 'data');
+      }
+
+      // Program Files에 설치된 경우가 아니라면(바탕화면, USB, 임의 폴더 등) 실행 파일 폴더 하위 data 폴더
+      const isProgramFiles = /^[a-zA-Z]:\\(Program Files|Program Files \(x86\))/i.test(exeDir);
+      if (!isProgramFiles) {
+        return path.join(exeDir, 'data');
+      }
+
+      // Program Files 설치본의 경우 일반 사용자 쓰기 권한을 위해 AppData 사용
+      return path.join(app.getPath('appData'), 'ggomlunch', 'ggomlunch-data');
+    }
+
+    // 4. 개발 환경 (npm start, electron .)
+    return path.join(app.getAppPath(), 'data');
+  }
+
+  _migrateFromAppDataIfNeeded() {
+    try {
+      const legacyDir = path.join(app.getPath('appData'), 'ggomlunch', 'ggomlunch-data');
+      if (path.resolve(this.baseDir) === path.resolve(legacyDir)) return;
+      if (!fs.existsSync(legacyDir)) return;
+
+      // 현재 data 폴더에 파일/폴더가 전혀 없는 경우에만 기존 AppData 데이터 자동 복사 마이그레이션
+      const currentItems = fs.existsSync(this.baseDir) ? fs.readdirSync(this.baseDir) : [];
+      if (currentItems.length > 0) return;
+
+      this._copyDirRecursive(legacyDir, this.baseDir);
+      console.log(`[DataManager] 기존 AppData 데이터를 현재 포터블 폴더로 복사했습니다: ${this.baseDir}`);
+    } catch (err) {
+      console.error('[DataManager] AppData 데이터 마이그레이션 중 오류:', err);
+    }
+  }
+
+  _copyDirRecursive(src, dest) {
+    this._ensureDir(dest);
+    const entries = fs.readdirSync(src, { withFileTypes: true });
+    for (const entry of entries) {
+      const srcPath = path.join(src, entry.name);
+      const destPath = path.join(dest, entry.name);
+      if (entry.isDirectory()) {
+        this._copyDirRecursive(srcPath, destPath);
+      } else {
+        fs.copyFileSync(srcPath, destPath);
+      }
+    }
   }
 
   _ensureDir(dirPath) {

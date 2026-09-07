@@ -940,9 +940,9 @@ td .cell-edit:focus {
   color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 4px;
   transition: background var(--transition-fast);
 }
@@ -959,11 +959,17 @@ td .cell-edit:focus {
   font-weight: 600;
   flex-shrink: 0;
   line-height: 1.2;
+  text-align: right;
+  margin-left: auto;
 }
 .cal-teacher-name {
   font-weight: 500;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  flex: 1;
+  min-width: 0;
 }
 .calendar-excluded-reason {
   font-size: var(--text-xs);
@@ -1461,6 +1467,7 @@ td .cell-edit:focus {
     font-size: 8pt !important;
     display: flex !important;
     align-items: center !important;
+    justify-content: space-between !important;
     gap: 3px !important;
   }
 
@@ -1472,11 +1479,15 @@ td .cell-edit:focus {
     font-weight: bold !important;
     padding: 0 2px !important;
     border-radius: 2px !important;
+    margin-left: auto !important;
+    text-align: right !important;
   }
 
   .cal-teacher-name {
     color: black !important;
     font-weight: 600 !important;
+    text-align: left !important;
+    flex: 1 !important;
   }
 
   .calendar-header {

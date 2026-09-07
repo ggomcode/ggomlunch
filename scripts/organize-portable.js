@@ -59,7 +59,14 @@ const finalLauncherPath = path.join(winUnpackedDir, '꼼런치.exe');
 fs.copyFileSync(launcherBinTemp, finalLauncherPath);
 console.log(`[organize-portable] Created root launcher: ${finalLauncherPath}`);
 
-// 6. Clean up temp launcher
+// 6. Ensure data directory exists in portable root
+const finalDataDir = path.join(winUnpackedDir, 'data');
+if (!fs.existsSync(finalDataDir)) {
+  fs.mkdirSync(finalDataDir, { recursive: true });
+  console.log(`[organize-portable] Created data directory: ${finalDataDir}`);
+}
+
+// 7. Clean up temp launcher
 if (fs.existsSync(launcherBinTemp)) {
   fs.unlinkSync(launcherBinTemp);
 }
@@ -67,4 +74,5 @@ if (fs.existsSync(launcherBinTemp)) {
 console.log('\n[organize-portable] Successfully organized portable directory!');
 console.log(`Main Folder: ${winUnpackedDir}`);
 console.log(`  ├── 꼼런치.exe (메인 실행 파일)`);
+console.log(`  ├── data/ (데이터 및 환경설정 저장 폴더)`);
 console.log(`  └── ${subDirName}/ (내부 종속성 및 바이너리 폴더)`);

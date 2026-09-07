@@ -28,5 +28,6 @@ contextBridge.exposeInMainWorld('api', {
   
   // ─── 앱 정보 ──────────────────────────────
   getAppPath: () => ipcRenderer.invoke('get-app-path'),
+  openDataDir: () => ipcRenderer.invoke('open-data-dir'),
   getVersion: () => ipcRenderer.invoke('get-version')
 });

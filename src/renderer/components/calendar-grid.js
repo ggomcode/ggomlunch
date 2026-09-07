@@ -64,9 +64,9 @@ const CalendarGrid = (() => {
             const isDimmed = highlightTeacherId && !isTarget;
             const itemClass = isTarget ? 'calendar-assignment-item cal-item-highlight' : (isDimmed ? 'calendar-assignment-item cal-item-dimmed' : 'calendar-assignment-item');
 
-            html += `<div class="${itemClass}" title="${locText} - ${teacherText}">` +
-                      `<span class="cal-loc-badge">${locText}</span>` +
+            html += `<div class="${itemClass}" title="${teacherText} - ${locText}">` +
                       `<span class="cal-teacher-name">${teacherText}</span>` +
+                      `<span class="cal-loc-badge">${locText}</span>` +
                     `</div>`;
           });
           html += `</div>`;

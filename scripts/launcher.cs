@@ -48,6 +48,7 @@ class Launcher
             }
             psi.WorkingDirectory = targetDir;
             psi.UseShellExecute = false;
+            psi.EnvironmentVariables["GGOMLUNCH_PORTABLE_DIR"] = baseDir;
 
             Process.Start(psi);
         }
